@@ -1,0 +1,238 @@
+Date : 02-02-2026
+=========================
+1)Lambda Expression
+2)Functional Interface
+3)Default and static methods inside interfaces
+4)Stream Interface
+
+Stream API | Interface:
+=================================
+1)Present inside java.util.stream package.
+2)Used to process collections of objects.
+3)Supports functional-style operations on streams of elements, such as map-reduce 
+ transformations on collections.
+4)We can obtain a stream from a collection by calling the stream() method.
+5)Streams are not data structures; they do not store elements. They simply convey 
+ elements from a source (such as a collection) through a pipeline of computational 
+ operations.
+6)Takes input from the Collections, Arrays, or I/O channels.
+7)Operations performed on a stream do not modify its source. For example, filtering a 
+ stream obtained from a collection will not remove elements from the collection.
+8)Streams are lazy; computation on the source data is only performed when the terminal 
+ operation is initiated, and source elements are consumed only as needed.
+
+ They are 2 types of operations:
+  a)Intermediate Operations: These operations return a new stream and are 
+   lazy in nature. Examples include filter(), map(), and sorted().
+
+  b)Terminal Operations: These operations produce a result or a side-effect and 
+   mark the end of the stream processing. Examples include forEach(), collect(), 
+   and reduce().
+
+
+
+Multithreading:
+=========================
+
+Multitasking: Performing multiple tasks in a given time period.
+
+There are 2 types of Multitasking:
+=======================================
+1)Process Bases Multitasking
+2)Thread Based Multitasking
+
+1)Process Based Multitasking
+=============================================
+1)Executing Multiple tasks Simultaneously where each task is a separate independent process is called
+Process Based Multitasking.
+2)This kind of Multitasking is managed by the OS (Operating System).
+3)Each process has its own memory space.
+
+2)Thread Based Multitasking
+=============================================
+1)Executing Multiple tasks Simultaneously where each task is a separate thread of a process 
+is called Thread Based Multitasking.
+2)This kind of Multitasking is managed by the JVM.
+3)All threads of a process share the same memory space.
+
+Important Applications of Multithreading:
+=============================================
+1)Multithreading is used in modern graphical user interfaces to maintain 
+ the responsiveness of the interface while performing background tasks.
+2)In server applications, multithreading is used to handle multiple client requests 
+ simultaneously, improving the server's ability to serve multiple users efficiently.
+
+There are 2 ways to create a thread in Java:
+=========================================================
+1)By Extending the Thread class
+2)By Implementing the Runnable interface
+
+Thread :
+====================
+1)Smallest independent Part of the program is called Thread
+2)Every Java program has at least one thread, which is the main thread that runs the 
+main() method.
+3)Threads are used to perform multiple tasks simultaneously within a single program.
+4)Thread is a class present inside java.lang package.
+
+
+Thread Lifecycle:
+==========================
+1)Every Thread is having a life cycle
+
+
+New Born State: Wnever a thread is created, it is in the new born state.
+
+Ready/ Runnable State: When we call the start() method on a thread, it enters the 
+ready/runnable state.
+
+Running State: When the thread scheduler selects a thread from the runnable state, it enters
+ the running state.
+
+Dead State : When a thread completes its execution or is terminated, it enters the dead state.
+
+
+MEthods for setting and getting the name of a thread:
+=========================================================
+public final synchronized void setName(java.lang.String)
+public final java.lang.String getName()
+
+
+sleep() method:
+=============================
+1)The sleep() method is a static method of the Thread class in Java.
+2)It is used to pause the execution of the current thread for a specified period of time
+
+    Example:
+    Thread.sleep(1000); // Pauses the current thread for 1000 milliseconds (1 second)
+    Thread.sleep(5000,900); // Pauses the current thread for 5000 milliseconds (5 seconds) 
+                            // and 900 nanoseconds
+
+join() method:
+==============================
+1)The join() method is a non-static method of the Thread class in Java.
+2)It is used to make one thread wait for the completion of another thread.
+
+    Example:
+    thread1.join(); // The current thread will wait until thread1 completes its execution
+    thread2.join(2000); // The current thread will wait for thread2 to complete for a
+    //  maximum of 2000 milliseconds (2 seconds)
+
+
+
+synchronization in threads:
+==============================
+1)To Implement synchronization we have to use synchronized keyword.
+2)Using synchronization we can make sure multiple threads do not access the same 
+ resource or code block simultaneously.
+3)When a thread is executing a synchronized method or block, other threads that 
+ attempt to access the same method or block are blocked until the first thread completes it
+ execution.
+ 4)This helps prevent data inconsistency and ensures thread safety when multiple threads
+ access shared resources.
+ 5)Synchronization can be applied to methods or blocks of code using the synchronized keyword.
+ 6)When a thread enters a synchronized method or block, it acquires a lock on the object
+ or class, preventing other threads from entering any synchronized methods or blocks on the
+  same object or class.
+7)The main Disadvantage of synchronization is it reduces the performance of the application
+because multiple threads have to wait for their turn to access synchronized resources.
+
+Access Modifiers:
+======================
+1)private: The member is accessible only within the same class.
+2)default (no modifier): The member is accessible within the same package.
+3)protected: The member is accessible within the same package and by subclasses in other
+  packages.
+4)public: The member is accessible from any other class.
+
+** we cannot use private,protected for topmost class,interface and abstract class
+
+Encapsulation:
+=========================
+1)The Process of Binding code and data together is called Encapsulation
+2)To achieve Encapsulation in Java, we follow these steps:
+   a)Declare the class variables as private.
+   b)Provide public getter and setter methods to access and update the values of the 
+     private variables.
+
+
+String, StringBuffer and StringBuilder:
+
+static block :
+======================
+1)Static block is used to initialize the static data members.
+2)It is executed before the main method at the time of class loading.
+3)We can have multiple static blocks in a class. They will be executed in the order 
+ they are defined in the class.
+
+ syntax to define a static block:
+ ======================================
+ static{
+   //code
+ }
+    
+
+instance block:
+=========================
+1)Instance block is used to initialize instance data members.
+2)It is executed before the constructor at the time of object creation.
+3)We can have multiple instance blocks in a class. They will be executed in the order 
+ they are defined in the class.
+
+ syntax to define an instance block:
+ ======================================
+ {
+   //code
+ }
+
+
+ IDE :
+ ==================
+ 1)IDE Stands for Integrated Development Environment.
+ 2)It is a software application that provides comprehensive facilities to computer
+
+ Intellij
+ Eclipse
+ NetBeans
+ MyEclipse
+ STS
+
+
+
+ Stream API:
+ ======================
+1)Present inside java.util.stream package.
+2)Used to process collections of objects.
+
+Collection Objects --> Stream --> Operations --> Result
+
+ArrayList al=new ArrayList(); -->al.stream() -> operations -> Result
+
+There are 2 types of operations:
+  a)Intermediate Operations: These operations return a new stream and are 
+   lazy in nature. Examples include filter(), map(), and sorted().
+
+  b)Terminal Operations: These operations produce a result or a side-effect and 
+   mark the end of the stream processing. Examples include forEach(), collect(), 
+   and reduce().
+
+
+   filter(Predicate p) method:  
+
+   filter(i->i%2!=0) --> filters odd numbers from the stream
+   sorted() method: sorts the elements of the stream in natural order
+   map(Function f) method: : applies the given function to each element of the stream
+
+   [10,90,80,10,3] -> al.stream().map(i->i*3)
+
+   findFirst() method: returns the first element of the stream
+   forEach(Consumer c) method: performs the given action for each element of the stream
+
+   empty() method: returns true if the stream is empty, false otherwise
+   of(T) method: creates a stream with the given element
+   of(T...) : creates a stream with the given elements
+
+   reduce(BinaryOperator b) method: performs a reduction on the elements of the stream
+   collect(Collector c) method: collects the elements of the stream into a collection
+
+   write a program to sort customer objects based on their names using Stream API
